@@ -110,9 +110,10 @@ before(async () => {
 });
 
 after(async () => {
-  await browser.close();
+  // First, so that a browser that never launched doesn't leave the run waiting on the server.
   server.kill('SIGTERM');
   rmSync(dataDir, { recursive: true, force: true });
+  await browser.close();
 });
 
 test('the graph, from the keyboard and the toolbar, and what a reload keeps', async () => {

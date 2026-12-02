@@ -1,3 +1,6 @@
 packages:
   - app
   - server
+
+# Using Removate to manage release age
+minimumReleaseAge: 0
