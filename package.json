@@ -22,18 +22,18 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.5",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-svelte": "^3.23.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-svelte": "^3.24.1",
     "git-cliff": "2.14.2",
-    "jose": "^6.2.13",
-    "playwright": "^1.64.1",
-    "prettier": "^3.9.10",
-    "prettier-plugin-svelte": "^4.1.1",
-    "typescript": "^6.0.0",
-    "typescript-eslint": "^8.72.1"
+    "jose": "^6.2.19",
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
+    "prettier-plugin-svelte": "^4.2.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

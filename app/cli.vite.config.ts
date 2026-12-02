@@ -25,7 +25,7 @@ export default defineConfig({
     emptyOutDir: false,
     target: 'node22',
     minify: false,
-    rollupOptions: { output: { entryFileNames: 'reachline.mjs' } },
+    rolldownOptions: { output: { entryFileNames: 'reachline.mjs' } },
   },
   ssr: { noExternal: true },
 });
