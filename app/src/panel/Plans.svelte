@@ -72,8 +72,8 @@
       {#if edit && editable}
         <div class="form">
           <NameField label="Name" value={p.name} onrename={(to: string) => onrename(p.name, to)} />
-          <label class="field"
-            >Note
+          <label class="field">
+            Note
             <textarea rows="2" value={p.note} onchange={(e) => onnote(p.name, e.currentTarget.value.trim())}></textarea>
           </label>
         </div>

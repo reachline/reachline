@@ -6,9 +6,9 @@
   let { home = false }: { home?: boolean } = $props();
 </script>
 
-<span class="brand"
-  >{#if home}<Home />{:else}<Logo />{/if}ReachLine</span
->
+<span class="brand">
+  {#if home}<Home />{:else}<Logo />{/if}ReachLine
+</span>
 
 <style>
   .brand {

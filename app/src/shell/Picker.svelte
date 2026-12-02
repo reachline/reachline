@@ -88,9 +88,9 @@
 
 <span class="picker">
   <span id="{uid}-label">{label}</span>
-  <button id="{uid}-button" popovertarget="{uid}-menu" aria-labelledby="{uid}-label {uid}-button"
-    ><span class="value mono">{value}</span><ChevronsUpDown /></button
-  >
+  <button id="{uid}-button" popovertarget="{uid}-menu" aria-labelledby="{uid}-label {uid}-button">
+    <span class="value mono">{value}</span><ChevronsUpDown />
+  </button>
 </span>
 <div id="{uid}-menu" class="menu" popover bind:this={menu} {ontoggle}>
   {#if filter}
@@ -102,17 +102,17 @@
         {#if g.name}<h3 id="{uid}-g{i}"><KindIcon kind={g.kind} />{g.name}</h3>{/if}
         {#each g.rows as r (r.id)}
           {#if multiple}
-            <label class="row"
-              ><input
+            <label class="row">
+              <input
                 type="checkbox"
                 checked={chosen.includes(r.id)}
                 onchange={(e) => onchoose(r.id, e.currentTarget.checked)}
-              />{@render text(r)}</label
-            >
+              />{@render text(r)}
+            </label>
           {:else}
-            <button class="quiet row" aria-pressed={chosen.includes(r.id)} onclick={() => choose(r.id)}
-              >{@render text(r)}</button
-            >
+            <button class="quiet row" aria-pressed={chosen.includes(r.id)} onclick={() => choose(r.id)}>
+              {@render text(r)}
+            </button>
           {/if}
         {/each}
       </div>

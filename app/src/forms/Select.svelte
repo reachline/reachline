@@ -114,9 +114,9 @@
     }}
     onblur={() => (open = false)}
   >
-    <KindIcon kind={current?.kind} /><span class:muted={!current} class:mono={current?.mono}
-      >{current ? text(current) : placeholder}</span
-    ><ChevronDown />
+    <KindIcon kind={current?.kind} /><span class:muted={!current} class:mono={current?.mono}>
+      {current ? text(current) : placeholder}
+    </span><ChevronDown />
   </button>
   <div
     class="listbox"

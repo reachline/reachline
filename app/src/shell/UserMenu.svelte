@@ -31,8 +31,10 @@
     onclick={(e) => {
       menu?.hidePopover();
       follow(e);
-    }}><Settings />Account settings</a
+    }}
   >
+    <Settings />Account settings
+  </a>
   <div class="theme"><span id="{id}-theme">Theme</span><ThemeSwitch labelledby="{id}-theme" /></div>
   <hr />
   <button class="quiet" onclick={signOut}><LogOut />Sign out</button>

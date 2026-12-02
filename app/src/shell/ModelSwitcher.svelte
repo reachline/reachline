@@ -27,9 +27,9 @@
 
 <!-- On phones, the icon stands for the name. -->
 <h1>
-  <button class="quiet" popovertarget="models-menu" title={name}
-    ><Waypoints /><span class="name wide-only">{name}</span><ChevronsUpDown /></button
-  >
+  <button class="quiet" popovertarget="models-menu" title={name}>
+    <Waypoints /><span class="name wide-only">{name}</span><ChevronsUpDown />
+  </button>
 </h1>
 <div id="models-menu" class="menu" popover bind:this={menu} {ontoggle}>
   {#if error}

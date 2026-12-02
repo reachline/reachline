@@ -785,39 +785,49 @@
         onclick={() => save()}
         disabled={saving}
         title="Ctrl/Cmd+S"
-        aria-keyshortcuts="Control+S Meta+S">Save</button
+        aria-keyshortcuts="Control+S Meta+S"
       >
+        Save
+      </button>
     {/if}
     <span class="spacer"></span>
     {#if planList.length && !phone}<LayerPicker plans={planList} {layer} onchoose={setLayer} />{/if}
-    <button class="quiet" popovertarget="add-menu" disabled={!editing}
-      ><Plus /><span class="wide-only">Add</span></button
-    >
+    <button class="quiet" popovertarget="add-menu" disabled={!editing}>
+      <Plus /><span class="wide-only">Add</span>
+    </button>
     <div id="add-menu" class="menu" popover>
       <button
         class="quiet"
         popovertarget="add-menu"
         popovertargetaction="hide"
-        onclick={() => addThingDialog?.showModal()}>Thing…</button
+        onclick={() => addThingDialog?.showModal()}
       >
+        Thing…
+      </button>
       <button
         class="quiet"
         popovertarget="add-menu"
         popovertargetaction="hide"
-        onclick={() => addScenarioDialog?.showModal()}>Scenario…</button
+        onclick={() => addScenarioDialog?.showModal()}
       >
+        Scenario…
+      </button>
       <button
         class="quiet"
         popovertarget="add-menu"
         popovertargetaction="hide"
-        onclick={() => addPlanDialog?.showModal()}>Plan…</button
+        onclick={() => addPlanDialog?.showModal()}
       >
+        Plan…
+      </button>
       <button
         class="quiet"
         popovertarget="add-menu"
         popovertargetaction="hide"
-        onclick={() => templateDialog?.showModal()}>From a template…</button
+        onclick={() => templateDialog?.showModal()}
       >
+        From a template…
+      </button>
     </div>
     <button
       class="quiet icon"
@@ -825,16 +835,20 @@
       title="Undo"
       aria-keyshortcuts="Control+Z Meta+Z"
       disabled={!steps.undo}
-      onclick={() => editor?.undo()}><Undo2 /></button
+      onclick={() => editor?.undo()}
     >
+      <Undo2 />
+    </button>
     <button
       class="quiet icon"
       aria-label="Redo"
       title="Redo"
       aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z"
       disabled={!steps.redo}
-      onclick={() => editor?.redo()}><Redo2 /></button
+      onclick={() => editor?.redo()}
     >
+      <Redo2 />
+    </button>
     <button class="quiet" popovertarget="export-menu"><Download /><span class="wide-only">Export</span></button>
     <div id="export-menu" class="menu" popover>
       {#each FORMATS as [format, label] (format)}
@@ -843,8 +857,10 @@
           popovertarget="export-menu"
           popovertargetaction="hide"
           onclick={() => exportAs(format)}
-          disabled={format === 'yaml' ? text === null : !shown}>{label}</button
+          disabled={format === 'yaml' ? text === null : !shown}
         >
+          {label}
+        </button>
       {/each}
     </div>
     <UserMenu {user} {onsignout} />
@@ -906,8 +922,9 @@
             aria-controls="panel"
             title={label}
             onclick={() => showTab(tab === t ? null : t)}
-            ><Icon /><span class:wide-only={tab !== null} class:visually-hidden={tab === null}>{label}</span></button
           >
+            <Icon /><span class:wide-only={tab !== null} class:visually-hidden={tab === null}>{label}</span>
+          </button>
         {/each}
       </div>
     </div>
@@ -1005,13 +1022,13 @@
       >
         {#snippet tools()}
           {#if mode === 'ways'}
-            <button class="quiet" onclick={() => waysInto(target)} title="Back to the first steps into {target}"
-              ><RotateCcw /><span class="wide-only">Reset</span></button
-            >
+            <button class="quiet" onclick={() => waysInto(target)} title="Back to the first steps into {target}">
+              <RotateCcw /><span class="wide-only">Reset</span>
+            </button>
           {/if}
-          <button class="quiet" onclick={tidy} title="Lay the whole graph out again"
-            ><WandSparkles /><span class="wide-only">Tidy</span></button
-          >
+          <button class="quiet" onclick={tidy} title="Lay the whole graph out again">
+            <WandSparkles /><span class="wide-only">Tidy</span>
+          </button>
           <LayoutMenu
             bind:direction
             bind:routing

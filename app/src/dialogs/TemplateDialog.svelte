@@ -187,9 +187,14 @@
       </div>
     {:else}
       <header class="chosen">
-        <button class="quiet icon back" aria-label="All templates" title="All templates" onclick={() => (chosen = null)}
-          ><ArrowLeft /></button
+        <button
+          class="quiet icon back"
+          aria-label="All templates"
+          title="All templates"
+          onclick={() => (chosen = null)}
         >
+          <ArrowLeft />
+        </button>
         {@render mark(chosen)}
         <h2 id="{uid}-title">{chosen.name}</h2>
         <button class="quiet close" onclick={() => dialog?.close()}>Cancel</button>

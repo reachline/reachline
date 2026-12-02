@@ -57,13 +57,13 @@
   </div>
 
   <fieldset aria-labelledby="{uid}-check" aria-describedby="{uid}-check-hint">
-    <legend
-      ><span id="{uid}-check">Check for</span><Tip id="{uid}-check-hint" about="Check for" text={CHECK_HINT} /></legend
-    >
+    <legend>
+      <span id="{uid}-check">Check for</span><Tip id="{uid}-check-hint" about="Check for" text={CHECK_HINT} />
+    </legend>
     {#each CHECKS as c (c)}
       <div class="check">
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             checked={checks.includes(c)}
             aria-describedby="{uid}-{c}"
@@ -73,18 +73,18 @@
                 CHECKS.filter((x) => (x === c ? e.currentTarget.checked : checks.includes(x))),
               )}
           />
-          {c}</label
-        ><Tip id="{uid}-{c}" about={c} text={CHECK_HINTS[c]} />
+          {c}
+        </label><Tip id="{uid}-{c}" about={c} text={CHECK_HINTS[c]} />
       </div>
     {/each}
   </fieldset>
 
-  <label class="field"
-    >Note
+  <label class="field">
+    Note
     <textarea rows="2" value={str(spec.note)} onchange={(e) => onset('note', e.currentTarget.value.trim())}></textarea>
   </label>
-  <label class="field"
-    >To do
+  <label class="field">
+    To do
     <textarea rows="2" value={str(spec.todo)} onchange={(e) => onset('todo', e.currentTarget.value.trim())}></textarea>
   </label>
 
@@ -129,13 +129,9 @@
   />
 
   <fieldset aria-labelledby="{uid}-mirrors" aria-describedby="{uid}-mirrors-hint">
-    <legend
-      ><span id="{uid}-mirrors">Mirrors</span><Tip
-        id="{uid}-mirrors-hint"
-        about="Mirrors"
-        text={MIRRORS_HINT}
-      /></legend
-    >
+    <legend>
+      <span id="{uid}-mirrors">Mirrors</span><Tip id="{uid}-mirrors-hint" about="Mirrors" text={MIRRORS_HINT} />
+    </legend>
     {#if mirrors}
       <p>A copy of <span class="mono">{mirrors.of}</span>, synced by <span class="mono">{mirrors.by}</span>.</p>
       <div><button class="quiet" onclick={() => onset('mirrors', null)}>Not a copy</button></div>

@@ -24,13 +24,13 @@
 </script>
 
 <div class="field">
-  <span
-    ><label for="{uid}-name">{label}</label><Tip
+  <span>
+    <label for="{uid}-name">{label}</label><Tip
       id="{uid}-hint"
       about={label}
       text={fixed ?? 'Renaming changes it everywhere it’s used.'}
-    /></span
-  >
+    />
+  </span>
   <input
     id="{uid}-name"
     {value}

@@ -23,9 +23,9 @@
 
 <!-- Named by the label alone, not the ⓘ beside it in the legend. -->
 <fieldset aria-labelledby="{uid}-label" aria-describedby={hint ? `${uid}-hint` : undefined}>
-  <legend
-    ><span id="{uid}-label">{label}</span>{#if hint}<Tip id="{uid}-hint" about={label} text={hint} />{/if}</legend
-  >
+  <legend>
+    <span id="{uid}-label">{label}</span>{#if hint}<Tip id="{uid}-hint" about={label} text={hint} />{/if}
+  </legend>
   {#if values.length}
     <ul class="chips">
       {#each values as v, i (i)}
@@ -38,8 +38,10 @@
               onchange(
                 values.filter((_, j) => j !== i),
                 [],
-              )}><X /></button
+              )}
           >
+            <X />
+          </button>
         </li>
       {/each}
     </ul>

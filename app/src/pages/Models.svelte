@@ -138,11 +138,13 @@
               <button
                 class="quiet"
                 aria-label="Rename {m.name}"
-                onclick={() => ((renaming = m.id), (renameTo = m.name))}><Pencil />Rename</button
+                onclick={() => ((renaming = m.id), (renameTo = m.name))}
               >
-              <button class="quiet danger" aria-label="Delete {m.name}" onclick={() => (deleting = m)}
-                ><Trash />Delete</button
-              >
+                <Pencil />Rename
+              </button>
+              <button class="quiet danger" aria-label="Delete {m.name}" onclick={() => (deleting = m)}>
+                <Trash />Delete
+              </button>
             </span>
           {/if}
         </li>
@@ -168,19 +170,19 @@
     <fieldset>
       <legend>Start from</legend>
       <label class="choice"><input type="radio" bind:group={start} value="example" /> The example</label>
-      <label class="choice"
-        ><input type="radio" bind:group={start} value="starter" /> A starter: phone, laptop, password manager and email</label
-      >
+      <label class="choice">
+        <input type="radio" bind:group={start} value="starter" /> A starter: phone, laptop, password manager and email
+      </label>
       <label class="choice"><input type="radio" bind:group={start} value="empty" /> Nothing</label>
       <label class="choice"><input type="radio" bind:group={start} value="import" /> YAML you upload or paste</label>
     </fieldset>
     {#if start === 'import'}
-      <label class="field"
-        >File
+      <label class="field">
+        File
         <input type="file" accept=".yml,.yaml,text/yaml,application/yaml,text/plain" onchange={pick} />
       </label>
-      <label class="field"
-        >YAML <textarea class="mono" bind:value={imported} required rows="8" spellcheck="false"></textarea>
+      <label class="field">
+        YAML <textarea class="mono" bind:value={imported} required rows="8" spellcheck="false"></textarea>
       </label>
     {/if}
     {#if createError}<p class="error" role="alert">{createError}</p>{/if}

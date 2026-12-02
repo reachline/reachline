@@ -38,8 +38,10 @@
           onclick={() => {
             onconfirm();
             dialog?.close();
-          }}>{question.action}</button
+          }}
         >
+          {question.action}
+        </button>
       </div>
     </div>
   {/if}

@@ -27,9 +27,9 @@
   const uid = $props.id();
 </script>
 
-<button class="quiet" popovertarget="layout" title="Layout"
-  ><SlidersHorizontal /><span class="wide-only">Layout</span></button
->
+<button class="quiet" popovertarget="layout" title="Layout">
+  <SlidersHorizontal /><span class="wide-only">Layout</span>
+</button>
 <div id="layout" class="popup" popover>
   {@render choice(
     'Direction',

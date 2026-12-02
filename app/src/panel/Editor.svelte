@@ -273,19 +273,19 @@
           aria-keyshortcuts="Control+F Meta+F"
         />
       </label>
-      <span id="{uid}-found" class="muted found" role="status"
-        >{#if found.shown}{found.at
+      <span id="{uid}-found" class="muted found" role="status">
+        {#if found.shown}{found.at
             ? `${found.at} of ${total(found.of)}`
             : found.of
               ? plural(found.of)
-              : 'No matches'}{/if}</span
-      >
-      <button class="quiet icon" aria-label="Previous match" disabled={!found.of} onclick={() => step(true)}
-        ><ChevronUp /></button
-      >
-      <button class="quiet icon" aria-label="Next match" disabled={!found.of} onclick={() => step(false)}
-        ><ChevronDown /></button
-      >
+              : 'No matches'}{/if}
+      </span>
+      <button class="quiet icon" aria-label="Previous match" disabled={!found.of} onclick={() => step(true)}>
+        <ChevronUp />
+      </button>
+      <button class="quiet icon" aria-label="Next match" disabled={!found.of} onclick={() => step(false)}>
+        <ChevronDown />
+      </button>
       <button class="quiet icon" popovertarget="{uid}-more" aria-label="More" title="More"><Ellipsis /></button>
       <div id="{uid}-more" class="menu" popover>
         <button
@@ -293,11 +293,13 @@
           popovertarget="{uid}-more"
           popovertargetaction="hide"
           onclick={onformat}
-          title="Lay the text out the way guided edits do, without comments"><TextAlignStart />Format</button
+          title="Lay the text out the way guided edits do, without comments"
         >
-        <label
-          ><input type="checkbox" checked={wrap} onchange={(e) => setWrap(e.currentTarget.checked)} />Wrap lines</label
-        >
+          <TextAlignStart />Format
+        </button>
+        <label>
+          <input type="checkbox" checked={wrap} onchange={(e) => setWrap(e.currentTarget.checked)} />Wrap lines
+        </label>
       </div>
     </div>
     {#if error}<p class="error" role="alert">{error}</p>{/if}

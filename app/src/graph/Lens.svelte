@@ -105,8 +105,10 @@
       <span class="chosen">
         {#each chosen as [what, id], i (what + id)}
           {#if i}<span class="sep" aria-hidden="true">·</span>{/if}<span class="visually-hidden">{what}</span><span
-            class="mono">{id}</span
+            class="mono"
           >
+            {id}
+          </span>
         {/each}
       </span>
       {#if layer !== null}
@@ -118,9 +120,9 @@
   <div id="lens-tools" class="tools floating" class:hidden={phone && !open && !choosing}>
     <div class="segmented" role="group" aria-label="View">
       {#each MODES as [m, label, Icon] (m)}
-        <button class="quiet" aria-pressed={mode === m} title={label} onclick={() => onmode(m)}
-          ><Icon /><span class="wide-only">{label}</span></button
-        >
+        <button class="quiet" aria-pressed={mode === m} title={label} onclick={() => onmode(m)}>
+          <Icon /><span class="wide-only">{label}</span>
+        </button>
       {/each}
     </div>
     {#if mode === 'ways'}

@@ -56,9 +56,9 @@
       <h1>{creating ? 'Create an account' : 'Sign in'}</h1>
       <!-- With a provider too, it's the way in, and the password form is tucked away (open again, on this device, once used). -->
       {#if options?.oidc && !creating}
-        <button class="primary" disabled={busy} onclick={withProvider}
-          ><ProviderIcon src={options.oidc.icon} />Sign in with {options.oidc.name ?? 'SSO'}</button
-        >
+        <button class="primary" disabled={busy} onclick={withProvider}>
+          <ProviderIcon src={options.oidc.icon} />Sign in with {options.oidc.name ?? 'SSO'}
+        </button>
       {/if}
       {#if options?.password}
         {#if options.oidc && !creating}
@@ -84,8 +84,8 @@
 
 {#snippet form()}
   <form onsubmit={submit}>
-    <label class="field"
-      >Username
+    <label class="field">
+      Username
       <input bind:value={username} autocomplete="username" autocapitalize="none" spellcheck="false" required />
     </label>
     <div class="field">

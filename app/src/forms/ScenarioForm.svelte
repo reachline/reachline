@@ -87,8 +87,8 @@
     states
     onchange={(v: string[], created: Created[]) => onset('deny', v, created)}
   />
-  <label class="field"
-    >Note
+  <label class="field">
+    Note
     <textarea
       rows="2"
       value={typeof spec.note === 'string' ? spec.note : ''}

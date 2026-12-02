@@ -54,17 +54,19 @@
   </svg>
   <span class="label">{n.label}</span>
   <!-- As wide as statusWidth() in shapes.ts. -->
-  {#if mark ?? n.row}<span class="status"
-      >{#if mark}<span class="glyph">{mark}</span>{/if}{#if n.row}<span class="flag">!</span>{/if}</span
-    >{/if}
+  {#if mark ?? n.row}<span class="status">
+      {#if mark}<span class="glyph">{mark}</span>{/if}{#if n.row}<span class="flag">!</span>{/if}
+    </span>{/if}
   <!-- For the pointer; the arrow keys do the same (FlowView). The click goes on to select the node. -->
   {#each arrows as a (a.side)}
     <button
       class="quiet icon node-arrow nodrag nopan {a.side}"
       tabindex="-1"
       title={a.title}
-      onclick={() => data.onopen?.(n.id, a.side, a.open)}><a.Icon /></button
+      onclick={() => data.onopen?.(n.id, a.side, a.open)}
     >
+      <a.Icon />
+    </button>
   {/each}
 </div>
 <Handle type="target" position={data.vertical ? Position.Top : Position.Left} isConnectable={false} />

@@ -42,9 +42,9 @@
     </div>
   {/each}
   <div class="buttons">
-    <button disabled={!ready} onclick={() => oncreate(kinds.map((m) => ({ id: m.id, kind: m.kind as Kind })))}
-      >Create and add</button
-    >
+    <button disabled={!ready} onclick={() => oncreate(kinds.map((m) => ({ id: m.id, kind: m.kind as Kind })))}>
+      Create and add
+    </button>
     <button class="quiet" onclick={oncancel}>Cancel</button>
   </div>
 </div>

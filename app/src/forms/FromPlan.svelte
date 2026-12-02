@@ -21,8 +21,10 @@
               class="quiet icon"
               aria-label={`Use the model's ${f}`}
               title="Use the model's"
-              onclick={() => editing.revert(section, id, f)}><X /></button
+              onclick={() => editing.revert(section, id, f)}
             >
+              <X />
+            </button>
           </li>
         {/each}
       </ul>

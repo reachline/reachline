@@ -198,8 +198,10 @@
                     await api.removePassword();
                     await load();
                   },
-                })}>Remove password</button
+                })}
             >
+              Remove password
+            </button>
           {/if}
         </div>
       </form>
@@ -231,8 +233,10 @@
                     await api.unlink();
                     await load();
                   },
-                })}>Unlink</button
+                })}
             >
+              Unlink
+            </button>
           </div>
         {/if}
       </section>
@@ -262,15 +266,16 @@
             aria-describedby="token-name-hint"
             required
           />
-          <span class="hint" id="token-name-hint">Usually the computer it's for. A token reaches your models only.</span
-          >
+          <span class="hint" id="token-name-hint">
+            Usually the computer it's for. A token reaches your models only.
+          </span>
         </div>
         <div class="buttons"><button disabled={busy}>Create token</button></div>
       </form>
       {#if created}
         <div class="created">
-          <label class="field"
-            >Token for {created.name}
+          <label class="field">
+            Token for {created.name}
             <input class="mono" readonly value={created.token} onfocus={(e) => e.currentTarget.select()} />
           </label>
           <p class="notice" role="status">
@@ -303,8 +308,10 @@
                       if (created?.id === t.id) created = undefined;
                       tokens = await api.tokens();
                     },
-                  })}>Revoke</button
+                  })}
               >
+                Revoke
+              </button>
             </li>
           {/each}
         </ul>
@@ -332,8 +339,10 @@
                 go('/', true);
                 onsignout();
               },
-            })}>Delete account</button
+            })}
         >
+          Delete account
+        </button>
       </div>
     </section>
   {/if}
