@@ -9,7 +9,6 @@
   import ThingNode from './flow/ThingNode.svelte';
   import Zoom from './flow/Zoom.svelte';
   import type { Placed } from './place';
-  import { theme } from '../lib/theme.svelte.ts';
 
   interface Props {
     view: View;
@@ -169,7 +168,6 @@
     minZoom={0.05}
     zoomOnDoubleClick={false}
     elementsSelectable={false}
-    colorMode={theme.value}
     {ariaLabelConfig}
     proOptions={{ hideAttribution: true }}
     onnodeclick={({ node }) => onnode(node.id)}
