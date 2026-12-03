@@ -32,7 +32,7 @@ export function compareTexts(before: string, after: string, beforePlans: string[
 
 /** A scenario in a line: what it starts from, if not you, and what's gone. */
 export function summary(name: string, sc: Scenario): string {
-  if (name === BASELINE) return 'the normal day: you, with nothing gone';
+  if (name === BASELINE) return 'the baseline: you, with nothing gone';
   const ids = (list?: string[]) => (list?.length ? list.join(', ') : 'nothing');
   const has = sc.kind === 'breach' ? `the attacker has ${ids(sc.has)}` : sc.has?.length ? `has ${ids(sc.has)}` : '';
   const gone = sc.kind === 'lockout' || sc.gone?.length ? `${ids(sc.gone)} gone` : '';

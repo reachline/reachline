@@ -151,11 +151,10 @@ const KEYS = {
 export const SCENARIO_KINDS = ['lockout', 'breach'] as const;
 
 /**
- * The normal day: you with `me`, nothing gone, no states pinned. It's built
+ * The baseline: you with `me`, nothing gone, no states pinned. It's built
  * in, first among the scenarios, and every lockout is reported against it.
  */
 export const BASELINE = 'baseline';
-const NORMAL_DAY: Scenario = { kind: 'lockout' };
 
 function checkKeys(layer: Raw, allowed: string[], where: string, at: Path) {
   for (const key of Object.keys(layer)) {
@@ -216,10 +215,7 @@ export function load(
     for (const [name, sc] of entries(layer.scenarios)) {
       const at = [...prefix, 'scenarios', name];
       if (name === BASELINE) {
-        throw fault(
-          at,
-          `${where}: scenario ${BASELINE}: the normal day is built in (me, with nothing gone); remove this`,
-        );
+        throw fault(at, `${where}: scenario ${BASELINE} is built in (me, with nothing gone); remove this`);
       }
       if (sc === null) {
         scenarios.delete(name);
@@ -256,7 +252,7 @@ export function load(
   return {
     things,
     scenarios: new Map([
-      [BASELINE, NORMAL_DAY],
+      [BASELINE, { kind: 'lockout' }],
       ...[...scenarios].map(([n, sc]): [string, Scenario] => [n, lists(sc)]),
     ]),
     me: listed(me, [], '').map((x) => x.id),

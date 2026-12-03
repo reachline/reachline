@@ -360,7 +360,7 @@ test('needs can say what is redundant', () => {
   assert.ok(!has(['vm']));
 });
 
-test('the normal day is built in, first, and can not be written', () => {
+test('the baseline is built in, first, and can not be written', () => {
   const m = example();
   assert.equal([...m.scenarios.keys()][0], 'baseline');
   assert.deepEqual(m.scenario('baseline'), { kind: 'lockout' });
@@ -438,7 +438,7 @@ test('a state with in is reached only through it, and is still an assumption', (
   assert.deepEqual(reach(m.things, [], new Set()).get('mail')?.a, ['anywhere']);
 });
 
-test("a lockout can start from someone else's, and is measured against your normal day", () => {
+test("a lockout can start from someone else's, and is measured against your baseline", () => {
   const m = new Model(
     doc({
       things: {

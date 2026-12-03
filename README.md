@@ -94,7 +94,7 @@ Open it on port 6060 and create your account. [Self-hosting](https://reachline.g
 
 ## The model
 
-A model is one YAML document: your `things` (each with a `kind`, and the fields that say where it lives and how it's reached), the `scenarios` to run, what you have on a normal day (`me`), and `plans`. `examples/model.yml` is a made-up person's setup that uses every part of the format, and `examples/starter.yml` is a smaller place to start. Templates in `templates/` add a common service in one go.
+A model is one YAML document: your `things` (each with a `kind`, and the fields that say where it lives and how it's reached), the `scenarios` to run, what you have as a baseline (`me`), and `plans`. `examples/model.yml` is a made-up person's setup that uses every part of the format, and `examples/starter.yml` is a smaller place to start. Templates in `templates/` add a common service in one go.
 
 The [docs](https://reachline.github.io/reachline/) explain how ReachLine thinks, how to model your setup, how to read the results, and every field.
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A scenario's fields, as written in the layer being edited. The normal day
+  // A scenario's fields, as written in the layer being edited. The baseline
   // is built in, so it has none: there it's what you have (`me`), which every
   // lockout starts from.
   import { Trash } from '@lucide/svelte';
@@ -34,12 +34,12 @@
     label="Scenario"
     value={name}
     fixed={name === BASELINE
-      ? 'The normal day is built in: you, with nothing gone. Every lockout is compared with it.'
+      ? 'The baseline is built in: you, with nothing gone. Every lockout is compared with it.'
       : undefined}
     {onrename}
   />
   {#if name === BASELINE}
-    <IdList label="On a normal day you have" hint={ME_HINT} values={me} {ids} onchange={onme} />
+    <IdList label="As a baseline you have" hint={ME_HINT} values={me} {ids} onchange={onme} />
   {:else}
     {@render fields()}
   {/if}
@@ -59,7 +59,7 @@
     label={spec.kind === 'breach' ? 'Attacker has' : 'Has'}
     hint={spec.kind === 'breach'
       ? 'What the attacker starts with.'
-      : 'Leave it empty to start from what you have on a normal day. Name what someone else has, such as a partner, to see what they could reach without you.'}
+      : 'Leave it empty to start from what you have as a baseline. Name what someone else has, such as a partner, to see what they could reach without you.'}
     values={list(spec.has)}
     {ids}
     onchange={(v: string[], created: Created[]) => onset('has', v, created)}

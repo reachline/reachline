@@ -475,7 +475,7 @@ test('scenarios, and exporting the graph', async () => {
   await page.getByRole('heading', { name: /^burglary / }).waitFor();
   await chooseScenario('house_fire');
   await scenario('house_fire').waitFor();
-  const verdicts = page.getByRole('region', { name: 'Worse off than on a normal day' });
+  const verdicts = page.getByRole('region', { name: 'Worse off than in the baseline' });
   await verdicts
     .getByRole('listitem')
     .filter({ hasText: /^documents\s+LOST/ })
@@ -485,14 +485,14 @@ test('scenarios, and exporting the graph', async () => {
     .getByRole('listitem')
     .filter({ hasText: /^laptop\s+LOST/ })
     .waitFor();
-  // Editing there: a rename follows into the picker; the normal day edits what you have.
+  // Editing there: a rename follows into the picker; the baseline edits what you have.
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const scenarioName = page.getByRole('textbox', { name: 'Scenario', exact: true });
   await scenarioName.fill('fire');
   await scenarioName.blur();
   await scenario('fire').waitFor();
   await chooseScenario('baseline');
-  await page.getByRole('group', { name: 'On a normal day you have' }).waitFor();
+  await page.getByRole('group', { name: 'As a baseline you have' }).waitFor();
   await undo.click();
   await page.getByText('Saved', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Done' }).click();

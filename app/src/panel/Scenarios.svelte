@@ -31,9 +31,9 @@
   const also = $derived(scenario && model ? model.affected(scenarioName) : new Map<string, Row>());
   const heading = $derived(
     scenarioName === BASELINE
-      ? 'Already shaky on a normal day'
+      ? 'Already shaky in the baseline'
       : kind === 'lockout'
-        ? 'Worse off than on a normal day'
+        ? 'Worse off than in the baseline'
         : 'What the attacker gets',
   );
   const NONE = {
@@ -41,12 +41,12 @@
     breach: 'Nothing is checked for breaches: check what you’d hate someone else to get.',
   };
   const OK = {
-    normal: 'Everything checked for lockouts is reached outright.',
-    lockout: 'Nothing checked is worse off than on a normal day.',
+    baseline: 'Everything checked for lockouts is reached outright.',
+    lockout: 'Nothing checked is worse off than in the baseline.',
     breach: 'Nothing checked, beyond what anyone could guess at.',
   };
 
-  // The normal day isn't written: its form edits only `me`.
+  // The baseline isn't written: its form edits only `me`.
   const spec = $derived(scenarioName === BASELINE ? { kind: 'lockout' } : editing?.written.scenarios[scenarioName]);
 </script>
 
@@ -87,7 +87,7 @@
       {:else if scenario.rows.size}
         {@render rows(scenario.rows)}
       {:else}
-        <p class="muted">{OK[scenarioName === BASELINE ? 'normal' : kind]}</p>
+        <p class="muted">{OK[scenarioName === BASELINE ? 'baseline' : kind]}</p>
       {/if}
       {#if also.size}
         <details>
