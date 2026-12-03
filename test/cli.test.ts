@@ -63,6 +63,14 @@ test('the docs and the skill come with it, and check says a model has no errors'
   fails(['docs', 'nothing'], /concepts/);
 });
 
+test('the docs print without the site-only syntax', () => {
+  for (const topic of ['concepts', 'modelling', 'reference']) {
+    const out = run('docs', topic).out;
+    assert.doesNotMatch(out, /data-preview|\{#|^!!!/m, topic);
+    assert.match(out, /\{kind: /, topic);
+  }
+});
+
 test('a command goes first, so a scenario named like one needs --', () => {
   fails(['--model', EXAMPLE, 'check'], /--/);
 });

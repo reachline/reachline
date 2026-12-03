@@ -115,6 +115,10 @@ Each verdict that changes reads before → after, and `still` lists the problems
 
 ## With an AI agent
 
+!!! warning
+
+    Your model is a map of your weak points, and an agent sends whatever it reads to whoever runs the model behind it. Give an agent only models you're fine sharing with that provider.
+
 `reachline skill` prints instructions for an agent, in the Agent Skills format: how to read the docs, the pull, check and push loop, and to show you the verdict changes before it pushes. For Claude Code:
 
 ```sh
@@ -124,5 +128,3 @@ mkdir -p ~/.claude/skills/reachline && reachline skill > ~/.claude/skills/reachl
 Other agents keep skills or instructions in their own places. The skill doesn't repeat the docs; it tells the agent to read them with `reachline docs`, so it stays current as ReachLine changes.
 
 Sign in yourself before you start. The agent needs only the command, never the token.
-
-Keep in mind, your model is a map of your weak points, and an agent sends whatever it reads to whoever runs the model behind it. Give an agent only models you're fine sharing with that provider.

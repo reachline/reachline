@@ -4,7 +4,9 @@ ReachLine runs on your hardware only. There is no central instance and no teleme
 
 ## What the server holds
 
-A model is a map of someone's weak points, and models aren't encrypted on the server. Whoever controls the server, its data volume or its backups can read every model on it.
+!!! warning
+
+    A model is a map of someone's weak points, and models aren't encrypted on the server. Whoever controls the server, its data volume or its backups can read every model on it.
 
 ## Requirements
 

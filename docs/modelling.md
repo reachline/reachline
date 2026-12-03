@@ -4,14 +4,14 @@ Start small, and think carefully. The starter model (one of the ways to start a 
 
 ## Start from places
 
-`me` is where everything is reached from, so begin with the places you start from: `head`, `body`, `carried` and `home`. A person who keeps something for you, such as a spare key or a copy of the emergency sheet, gets a place of their own, since what each of them could reach, or lose, is a scenario of its own. Places can sit inside other places: lose `home` and you lose the safe in it too.
+[`me`](concepts.md#the-baseline){ data-preview } is where everything is reached from, so begin with the places you start from: `head`, `body`, `carried` and `home`. A person who keeps something for you, such as a spare key or a copy of the emergency sheet, gets a place of their own, since what each of them could reach, or lose, is a scenario of its own. Places can sit inside other places: lose `home` and you lose the safe in it too.
 
 ```yaml
 safe: {kind: location, in: home, lock: safe_combo, note: fire-rated box in the hall closet}
 offsite: {kind: location, note: a friend's house across town}
 ```
 
-A place you don't have on a normal day, such as a safe deposit box, stays out of `me` and gets a way in instead: `access: id_card and body`.
+A place you don't have as a baseline, such as a safe deposit box, stays out of `me` and gets a way in instead: `access: id_card and body`.
 
 ## `in` or `access`?
 
@@ -37,13 +37,15 @@ vault:
 
 Name a device only when it's that device that counts: what's on it, what's signed in on it, or that it's already trusted. Any device you could buy or borrow, an attacker has too, so leave it out. Signing in to the vault from a new device is `pm_master and hw_key`, not `new_device and pm_master and hw_key`.
 
-Where you sign in from is left out the same way. ReachLine has no notion of networks, so a sign-in counts as reachable from anywhere, even a NAS's admin page that only answers at home. That can overstate a breach, but never understates one. Plenty of things are reachable from outside without their owners knowing, through a vendor's remote access, a router opening ports by itself, or an old port forward.
+!!! note
+
+    Where you sign in from is left out the same way. ReachLine has no notion of networks, so a sign-in counts as reachable from anywhere, even a NAS's admin page that only answers at home. That can overstate a breach, but never understates one. Plenty of things are reachable from outside without their owners knowing, through a vendor's remote access, a router opening ports by itself, or an old port forward.
 
 ## Things that never disappear
 
-A thing with no `in` and no `needs` always exists. That's right for most cloud-based things: your mail provider doesn't burn down with your house. It also means such a thing is reached only through `access`, `recovery` or `me`. Give it one of them, or nothing ever reaches it.
+A thing with no `in` and no `needs` [always exists](reference.md#things){ data-preview }. That's right for most cloud-based things: your mail provider doesn't burn down with your house. It also means such a thing is reached only through `access`, `recovery` or `me`. Give it one of them, or nothing ever reaches it.
 
-When an online thing does depend on something, say so with `needs`:
+When an online thing does depend on something, say so with [`needs`](reference.md#needs){ data-preview }:
 
 ```yaml
 mail: {kind: account, needs: domain, access: ...}
@@ -51,18 +53,20 @@ mail: {kind: account, needs: domain, access: ...}
 
 When the domain lapses, the account goes with it, and no password or recovery code brings it back. `needs` is about existence only: what it names doesn't have to be reachable, just still there.
 
-## Locked things
+## Locks
 
-A thief who takes your phone has the phone, not what's behind its lock screen. Say what gets past the lock with `lock`, and put what's behind it `in` the phone:
+Holding a thing isn't the same as using it. A thief who takes your phone has the phone, not what's behind its lock screen. Say what gets past the lock with [`lock`](reference.md#lock){ data-preview }, and put what's behind it `in` the phone:
 
 ```yaml
 phone: {kind: device, in: carried, lock: phone_pin or face}
 mail_totp: {kind: secret, in: phone, note: authenticator app}
 ```
 
-Every way in has to meet the lock too, so the id means the phone in use: `access: phone and pm_master` is signing in from it. A safe with a combination, an encrypted backup and a SIM with a PIN work the same way.
+A lock **only** belongs on what someone can have without being able to use it: your phone, a SIM with a PIN, an encrypted backup, maybe a safe in your closet. For these, having the thing is importantly different from being able to use it. An account is modelled with `access` rather than `lock`, since someone "having" your locked account doesn't make sense.
 
-What works just by holding the device, without unlocking it, is a thing of its own beside it. A SIM with no PIN works in any phone, so it's `in` wherever the phone is, not `in` the phone:
+Every way in has to meet the lock as well, so reaching `carried` gets someone your phone's authenticator app only when they also have the PIN or your face. Even a scenario that starts from the phone itself, `has: phone`, starts with it locked. The id means the thing in use: `access: phone and pm_master` is signing in from the unlocked phone.
+
+Whatever works without unlocking goes beside the locked thing, not in it. A SIM with no PIN gets texts while the phone is locked, and a thief can put it in another phone, so it's `in: carried`. Put it `in: phone` and the model would say a thief can't get your text codes.
 
 ```yaml
 sim: {kind: device, in: carried, note: no SIM PIN}
@@ -73,7 +77,7 @@ Text messages shown on the lock screen are the same: model them beside the phone
 
 ## States: what may or may not hold
 
-Some access depends on the moment: the password manager happens to be open, or the mail app is signed in. Make each one a thing of kind `state`, `in` the device it's on:
+Some access depends on the moment: the password manager happens to be open, or the mail app is signed in. Make each one a thing of [kind `state`](reference.md#state){ data-preview }, `in` the device it's on:
 
 ```yaml
 pm_open_laptop: {kind: state, in: laptop, note: password manager unlocked on the laptop}
@@ -86,7 +90,7 @@ A state is reached only through where it is, as an assumption: the vault is open
 
 The device being unlocked at the moment is a state too, and it belongs in the lock: `lock: laptop_pw or finger or laptop_open`. Only someone who already has the laptop meets its lock, so a state there is safe on its own. Give it no `in`: a state inside the laptop could only be reached by getting past the lock it's meant to open. A breach that reaches the laptop then reports what's on it as DEPENDS on `laptop_open`; leave the state out if that's not a question you want asked.
 
-A scenario can settle a state: `assume` says it holds and `deny` says it doesn't.
+A scenario can settle a state with [`assume` or `deny`](reference.md#assume){ data-preview }:
 
 ```yaml
 laptop_taken_open:
@@ -103,17 +107,17 @@ What isn't checked still shows up in the app, under "Also affected" in the Scena
 
 ## Say what you don't know
 
-When you're not sure, write `unknown` rather than guessing, and add a `todo` saying what to find out.
+When you're not sure, write [`unknown`](concepts.md#unknowns-and-states){ data-preview } rather than guessing, and add a `todo` saying what to find out.
 
 ```yaml
 gmail:
   kind: account
-  access: gmail_pw and (gmail_totp or (yubikey and yubiky_pin))
+  access: gmail_pw and (gmail_totp or (yubikey and yubikey_pin))
   recovery: unknown
   todo: what does support ask for once the 2FA is gone?
 ```
 
-In `in`, `unknown` is a place you don't know. It's never gone, and it's reached only by assuming it. `in: [home, unknown]` is reached outright through home, and becomes UNSURE once home is gone.
+In `in`, `unknown` is [a place you don't know](reference.md#in){ data-preview }: `in: [home, unknown]` is reached outright through home, and becomes UNSURE once home is gone.
 
 `unknown` can't go in `needs`: ReachLine can't say something "might be gone". If you're not sure what a thing depends on, say so in a `todo`.
 
@@ -131,7 +135,7 @@ Then `gone: pm_master_mem` is forgetting it, and the sheet still works. `gone: p
 
 ## Syncs are not backups
 
-When a file is deleted at the source, a sync deletes the copy. `mirrors` says a copy works that way:
+When a file is deleted at the source, a sync deletes the copy. [`mirrors`](reference.md#mirrors){ data-preview } says a copy works that way:
 
 ```yaml
 docs_nas: {kind: data, in: nas}
@@ -143,7 +147,7 @@ The copy is gone once its source is, as long as `sync_job` is still running to c
 
 ## Recovery
 
-`recovery` works exactly like `access`. It's a separate field so that the results can show when you're relying on it (`via recovery phone_number`), and so that an `unknown` in it is named `code_host.recovery`, apart from one in `access`. When access and recovery rely on the same assumptions, access is the one reported.
+[`recovery`](reference.md#recovery){ data-preview } works exactly like `access`. Put a way back in there, such as a recovery code or what support asks for, rather than in `access`: the results then show when you're relying on it (`via recovery phone_number`), and name an `unknown` in it `code_host.recovery`, apart from one in `access`.
 
 ## Scenarios worth writing
 
@@ -164,8 +168,8 @@ A handful covers most setups:
 
 `gone` takes the thing itself, wherever it is, so `gone: pm_master` loses every copy (see [Copies](#copies)). Losing a place takes only what's in that place alone.
 
-For your partner, or whoever would act for you, make a place such as `partner` for what they know and have, and put things `in` it: `safe_combo: {kind: secret, in: [head, partner]}`. The lockout lists what you'd reach on a normal day that they can't; the breach, what they can reach while you're here.
+For your partner, or whoever would act for you, make a place such as `partner` for what they know and have, and put things `in` it: `safe_combo: {kind: secret, in: [head, partner]}`. The lockout lists what you'd reach in the baseline that they can't; the breach, what they can reach while you're here.
 
 ## Notes, not comments
 
-When you edit through the app's forms, or press Format, the app rewrites the whole document in one layout and drops YAML comments. Keep explanations in `note` and open questions in `todo`.
+When you edit through the app's forms, or press Format, the app rewrites the whole document in [one layout](reference.md#layout){ data-preview } and drops YAML comments. Keep explanations in `note` and open questions in `todo`.

@@ -12,7 +12,11 @@ ReachLine doesn't check groups. Who may sign in is the provider's decision, so l
 
 Register ReachLine with your provider as a client with the redirect URI `<PUBLIC_URL>/api/auth/oidc/callback`, then give ReachLine the provider's details in `.env`. ReachLine's server has to be able to reach the issuer's address.
 
-To use only the provider, set `AUTH_METHODS=oidc`. Accounts whose username matches the provider's link at their next sign-in; anyone else should link theirs first, since an account with only a password can no longer sign in.
+To use only the provider, set `AUTH_METHODS=oidc`. Accounts whose username matches the provider's link at their next sign-in.
+
+!!! warning
+
+    Anyone else should link theirs first, since an account with only a password can no longer sign in.
 
 ### Example: Authentik
 
